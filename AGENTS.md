@@ -18,3 +18,10 @@ Read these before every task. If a task conflicts with a rule, stop and ask.
 8. After each run, give a short summary: what changed, the list of changed files, the test results, and anything you were unsure about. Do not claim something works unless you ran it.
 9. Say plainly that the tools are designed by Siam and built with AI assistance. Do not claim hand-written code.
 10. Commit messages: short, say what and why.
+
+## GitHub access rules (the agent is signed in with Siam's full GitHub account)
+11. Work only with the repo `Noob397-038/SCM-Toolkit`. Never read, clone, change or mention any other repo of his.
+12. Never change repo settings, visibility, branch rules, Pages settings or collaborators.
+13. Never push to `main` and never merge. Push to `dev` or a task branch and open a pull request. Siam merges.
+14. Never delete a branch, tag or repo. Never force-push.
+15. Ask Siam before any command that writes to GitHub (push, pull request, issue, release). Never print tokens or credentials.
