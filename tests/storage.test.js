@@ -153,6 +153,29 @@ test("importAll rejects invalid inputs and leaves existing data untouched", () =
   }
 });
 
+test("importAll merges imported keys and leaves unrelated existing app keys in place", () => {
+  const s = createStorage(createFakeBackend());
+  s.save("unrelated", "stay");
+  s.save("shared", "old");
+
+  const payload = JSON.stringify({
+    app: "scm-toolkit",
+    version: 1,
+    exportedAt: "2026-01-01T00:00:00.000Z",
+    items: {
+      shared: "new",
+      added: 123
+    }
+  });
+
+  const result = s.importAll(payload);
+  assert.deepStrictEqual(result, { ok: true, count: 2 });
+  assert.strictEqual(s.load("unrelated"), "stay");
+  assert.strictEqual(s.load("shared"), "new");
+  assert.strictEqual(s.load("added"), 123);
+  assert.deepStrictEqual(s.keys().sort(), ["added", "shared", "unrelated"]);
+});
+
 test("default storage instance works safely in Node without localStorage", () => {
   const res = storage.save("node-check", { ok: true });
   assert.deepStrictEqual(res, { ok: true });
