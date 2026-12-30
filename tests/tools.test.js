@@ -38,7 +38,7 @@ test("AREAS and STATUSES match expected order and values", () => {
 test("real TOOLS registry passes validateTools", () => {
   const problems = validateTools(TOOLS);
   assert.deepStrictEqual(problems, []);
-  assert.strictEqual(TOOLS.length, 2);
+  assert.strictEqual(TOOLS.length, 3);
 });
 
 test("validateTools catches duplicate ids", () => {
@@ -124,7 +124,7 @@ test("filterTools matches name, summary, and area case-insensitively", () => {
   assert.deepStrictEqual(byName.map((t) => t.id), ["freight-planner"]);
 
   const bySummary = filterTools(TOOLS, "EOQ");
-  assert.deepStrictEqual(bySummary.map((t) => t.id), ["inventory-planner"]);
+  assert.deepStrictEqual(bySummary.map((t) => t.id), ["inventory-planner", "eoq"]);
 
   const byArea = filterTools(TOOLS, "lOgIsTiCs");
   assert.deepStrictEqual(byArea.map((t) => t.id), ["freight-planner"]);
@@ -139,4 +139,22 @@ test("getTool returns matching tool or undefined", () => {
   assert.strictEqual(found.name, "Inventory Planner");
 
   assert.strictEqual(getTool("missing-tool"), undefined);
+});
+
+test("eoq tool is available and grouped under Inventory with Inventory Planner", () => {
+  const eoq = getTool("eoq");
+  assert.ok(eoq);
+  assert.strictEqual(eoq.name, "EOQ Calculator");
+  assert.strictEqual(eoq.area, "Inventory");
+  assert.strictEqual(eoq.status, "New");
+  assert.strictEqual(eoq.path, "tools/eoq/index.html");
+  assert.strictEqual(eoq.available, true);
+
+  const groups = groupByArea(TOOLS);
+  const inventoryGroup = groups.find((g) => g.area === "Inventory");
+  assert.ok(inventoryGroup);
+  assert.deepStrictEqual(
+    inventoryGroup.tools.map((t) => t.id),
+    ["inventory-planner", "eoq"]
+  );
 });

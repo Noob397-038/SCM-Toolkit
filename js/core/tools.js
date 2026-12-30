@@ -16,6 +16,8 @@ const TEXT = {
   inventoryPlannerSummary: "EOQ, safety stock, reorder point, ABC analysis and price breaks.",
   freightPlannerName: "Freight Planner",
   freightPlannerSummary: "Compare air, LCL and FCL cost, container fit, Incoterms and CO2.",
+  eoqName: "EOQ Calculator",
+  eoqSummary: "Find the order size that minimises ordering plus holding cost, with the working shown.",
   notArray: "Tools registry must be an array.",
   entryNotObject: (index) => `Tool at index ${index} must be an object.`,
   missingField: (index, field) => `Tool at index ${index} is missing required field "${field}".`,
@@ -45,6 +47,15 @@ export const TOOLS = [
     status: "Soon",
     path: "tools/freight-planner/index.html",
     available: false
+  },
+  {
+    id: "eoq",
+    name: TEXT.eoqName,
+    area: "Inventory",
+    summary: TEXT.eoqSummary,
+    status: "New",
+    path: "tools/eoq/index.html",
+    available: true
   }
 ];
 
