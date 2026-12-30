@@ -20,5 +20,8 @@ Designed by Siam and built with AI assistance. Calculations are pure functions w
 | `dev` | Day-to-day build work. |
 | `fix/...` | Corrections made during testing. |
 
+## Run the tests
+Run `npm test` (needs Node). Open `index.html` through a local server, not by double-clicking, because it uses ES modules.
+
 ## Licence
 Not set yet. Until a licence is added, all rights are reserved.
