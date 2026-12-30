@@ -1,22 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCM-Toolkit</title>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3EEE4;color:#141312;font-family:Georgia,serif;text-align:center;padding:24px}
-  h1{font-family:Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(40px,9vw,88px);margin:0 0 12px}
-  p{font-size:20px;margin:6px 0;color:#4F4A43}
-  .tag{display:inline-block;margin-top:18px;border:1.5px solid #B4451F;color:#B4451F;border-radius:999px;padding:6px 16px;font:700 13px/1 Arial,sans-serif;letter-spacing:.14em}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Supply chain tools by Siam. Designed by Siam, built with AI assistance. Examples use sample data.">
+  <meta name="theme-color" content="#F3EEE4">
+  <title>SCM-Toolkit</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-<main>
-  <h1>SCM-Toolkit</h1>
-  <p>A supply chain toolkit for students and small teams.</p>
-  <p>Under construction. The first tools arrive soon.</p>
-  <span class="tag">PHASE 1 - EARLY BUILD</span>
-</main>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">SCM-Toolkit</h1>
+      <p class="page-header__subtitle">Supply chain tools by Siam. Designed by Siam, built with AI assistance. Examples use sample data.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="toolbar" aria-label="Search tools">
+      <div class="container">
+        <div class="search-box">
+          <label class="search-box__label" for="tool-search">Search tools by name, topic, or area</label>
+          <input
+            class="search-box__input"
+            id="tool-search"
+            name="search"
+            type="search"
+            placeholder="Try EOQ, freight, or Inventory"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-wrap" aria-label="Available tools">
+      <div class="container">
+        <div id="catalog" class="catalog" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__text">
+        <span>Phase 1 - early build</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/launcher.js"></script>
 </body>
 </html>
