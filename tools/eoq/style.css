@@ -1,0 +1,320 @@
+/* Styles for the EOQ Calculator tool page */
+
+.tool-header__nav {
+  margin-bottom: var(--space-3);
+}
+
+.tool-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-teal);
+  text-decoration: none;
+}
+
+.tool-header__back:hover {
+  color: var(--color-terracotta);
+  text-decoration: underline;
+}
+
+.tool-main {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.tool-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .tool-layout {
+    grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--space-6);
+  }
+}
+
+.panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(var(--space-4), 3vw, var(--space-5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.panel__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.panel__heading {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+/* Form */
+.eoq-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.65rem var(--space-3);
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field__input:hover {
+  border-color: var(--color-ink-2);
+}
+
+.field__input:focus {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px var(--color-terracotta-soft);
+  outline: none;
+}
+
+.field__input:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+.field__help {
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+  line-height: 1.45;
+}
+
+.form-actions,
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.result-actions .btn {
+  padding: 0.45rem var(--space-3);
+  font-size: 0.875rem;
+}
+
+/* Collapsible sections */
+.sub-details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  overflow: hidden;
+}
+
+.sub-details__summary {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sub-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.sub-details__summary::after {
+  content: "+";
+  color: var(--color-terracotta);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.sub-details[open] .sub-details__summary::after {
+  content: "-";
+}
+
+.sub-details__body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Results */
+.eoq-hint {
+  padding: var(--space-4);
+  background-color: var(--color-paper);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-ink-2);
+  font-size: 0.9375rem;
+}
+
+.eoq-errors {
+  padding: var(--space-4);
+  background-color: var(--color-terracotta-soft);
+  border: 1px solid var(--color-terracotta);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+}
+
+.eoq-errors__title {
+  font-weight: 700;
+  color: var(--color-terracotta);
+  margin-bottom: var(--space-2);
+}
+
+.eoq-errors__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.eoq-highlight {
+  padding: var(--space-4);
+  background-color: var(--color-paper-2);
+  border-left: 4px solid var(--color-terracotta);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.eoq-highlight__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-1);
+}
+
+.eoq-highlight__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+.eoq-highlight__exact {
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.results-table tr:last-child th,
+.results-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.results-table th {
+  font-weight: 500;
+  color: var(--color-ink-2);
+  padding-right: var(--space-3);
+}
+
+.results-table td {
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.results-table tr.is-total th,
+.results-table tr.is-total td {
+  color: var(--color-teal);
+  font-weight: 700;
+  border-top: 1.5px solid var(--color-border-strong);
+}
+
+.steps-wrap {
+  margin-top: var(--space-2);
+}
+
+.assumptions__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-2);
+}
+
+@media print {
+  body {
+    background-color: #FFFFFF;
+  }
+
+  .skip-link,
+  .tool-header__nav,
+  .form-actions,
+  .result-actions {
+    display: none !important;
+  }
+
+  .tool-layout {
+    display: block;
+  }
+
+  .panel {
+    box-shadow: none;
+    border-color: var(--color-border-strong);
+    margin-bottom: var(--space-4);
+    break-inside: avoid;
+  }
+
+  .sub-details__body {
+    display: block !important;
+  }
+
+  .sub-details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+
+  .sub-details__summary::after {
+    display: none;
+  }
+}

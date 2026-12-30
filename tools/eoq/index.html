@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate Economic Order Quantity (EOQ), order frequency, and annual costs with step-by-step working.">
+  <meta name="theme-color" content="#F3EEE4">
+  <title>EOQ Calculator - SCM-Toolkit</title>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="page-header tool-header">
+    <div class="container">
+      <nav class="tool-header__nav" aria-label="Breadcrumb">
+        <a class="tool-header__back" href="../../index.html">&larr; All tools</a>
+      </nav>
+      <h1 class="page-header__title">EOQ Calculator</h1>
+      <p class="page-header__subtitle">Economic Order Quantity finds the order size that minimises total annual ordering and holding cost.</p>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container tool-layout">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 class="panel__heading" id="inputs-heading">Inputs</h2>
+
+        <form id="eoq-form" class="eoq-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="demand">Annual demand (units per year)</label>
+            <input
+              class="field__input"
+              id="demand"
+              name="demand"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="demand-help"
+              placeholder="e.g. 12000"
+            >
+            <p class="field__help" id="demand-help">Total units expected to be used or sold in one year.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="order-cost">Ordering cost per order (cost)</label>
+            <input
+              class="field__input"
+              id="order-cost"
+              name="orderCost"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="order-cost-help"
+              placeholder="e.g. 100"
+            >
+            <p class="field__help" id="order-cost-help">Fixed cost incurred each time you place an order (no currency symbol assumed).</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="holding-cost">Holding cost per unit per year (cost)</label>
+            <input
+              class="field__input"
+              id="holding-cost"
+              name="holdingCost"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="holding-cost-help"
+              placeholder="e.g. 6"
+            >
+            <p class="field__help" id="holding-cost-help">Cost to keep one unit in stock for a full year. Leave blank to derive it below.</p>
+          </div>
+
+          <details class="sub-details" id="derived-details">
+            <summary class="sub-details__summary">Work out holding cost from unit cost</summary>
+            <div class="sub-details__body">
+              <div class="field">
+                <label class="field__label" for="unit-cost">Unit cost (cost)</label>
+                <input
+                  class="field__input"
+                  id="unit-cost"
+                  name="unitCost"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  aria-describedby="unit-cost-help"
+                  placeholder="e.g. 20"
+                >
+                <p class="field__help" id="unit-cost-help">Optional purchase price per unit. When entered, annual purchase and total cost are shown.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="holding-rate">Holding rate (percent)</label>
+                <input
+                  class="field__input"
+                  id="holding-rate"
+                  name="holdingRatePercent"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  aria-describedby="holding-rate-help"
+                  placeholder="e.g. 25"
+                >
+                <p class="field__help" id="holding-rate-help">Yearly carrying rate as a percentage of unit cost (for example 25 means 0.25).</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--primary" id="sample-btn">Use sample data</button>
+            <button type="button" class="btn" id="clear-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel__top">
+          <h2 class="panel__heading" id="results-heading">Results</h2>
+          <div class="result-actions">
+            <button type="button" class="btn" id="csv-btn">Download CSV</button>
+            <button type="button" class="btn" id="print-btn">Print</button>
+            <button type="button" class="btn" id="copy-link-btn">Copy link</button>
+          </div>
+        </div>
+
+        <div id="results-region" aria-live="polite">
+          <p class="eoq-hint" id="results-hint">Enter annual demand, ordering cost, and holding cost, or click Use sample data.</p>
+          <div id="results-errors" class="eoq-errors" hidden></div>
+          <div id="results-content" hidden>
+            <div class="eoq-highlight">
+              <p class="eoq-highlight__label">Economic order quantity (rounded)</p>
+              <p class="eoq-highlight__value" id="eoq-primary">-</p>
+              <p class="eoq-highlight__exact" id="eoq-exact"></p>
+            </div>
+            <table class="results-table">
+              <caption class="visually-hidden">Calculated EOQ metrics and annual costs</caption>
+              <tbody id="results-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="steps-container" class="steps-wrap"></div>
+
+        <details class="sub-details assumptions">
+          <summary class="sub-details__summary">Assumptions</summary>
+          <div class="sub-details__body">
+            <ul class="assumptions__list">
+              <li>Constant, steady annual demand</li>
+              <li>Fixed ordering cost per order and fixed holding cost per unit per year</li>
+              <li>No stockouts or shortages allowed</li>
+              <li>Instant delivery when an order is placed</li>
+              <li>365 days per year</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__text">
+        <span>Designed by Siam, built with AI assistance. Examples use sample data.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="tool.js"></script>
+</body>
+</html>
