@@ -158,3 +158,10 @@ test("eoq tool is available and grouped under Inventory with Inventory Planner",
     ["inventory-planner", "eoq"]
   );
 });
+
+test("both planners are available as Beta", () => {
+  for (const id of ["inventory-planner", "freight-planner"]) {
+    assert.strictEqual(getTool(id).available, true);
+    assert.strictEqual(getTool(id).status, "Beta");
+  }
+});

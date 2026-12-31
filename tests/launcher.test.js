@@ -25,7 +25,7 @@ test("filtered query returns only matching tools and areas", () => {
     ["Logistics"]
   );
   assert.strictEqual(model.groups[0].cards[0].name, "Freight Planner");
-  assert.strictEqual(model.groups[0].cards[0].badgeClass, "badge badge--soon");
+  assert.strictEqual(model.groups[0].cards[0].badgeClass, "badge badge--beta");
 });
 
 test("no match returns an empty model with message", () => {
@@ -68,4 +68,14 @@ test("unavailable tools are marked not linkable and available tools are linkable
   assert.strictEqual(cards[1].linkable, true);
   assert.strictEqual(cards[1].href, "tools/beta-tool/index.html");
   assert.strictEqual(cards[1].footerLabel, "Open tool");
+});
+
+test("both planners are linkable Beta cards", () => {
+  const cards = buildLauncherModel(TOOLS, "planner").groups.flatMap((g) => g.cards);
+  for (const id of ["inventory-planner", "freight-planner"]) {
+    const card = cards.find((c) => c.id === id);
+    assert.strictEqual(card.linkable, true);
+    assert.strictEqual(card.href, `tools/${id}/index.html`);
+    assert.strictEqual(card.badgeClass, "badge badge--beta");
+  }
 });

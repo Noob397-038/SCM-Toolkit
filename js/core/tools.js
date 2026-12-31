@@ -35,18 +35,18 @@ export const TOOLS = [
     name: TEXT.inventoryPlannerName,
     area: "Inventory",
     summary: TEXT.inventoryPlannerSummary,
-    status: "Soon",
+    status: "Beta",
     path: "tools/inventory-planner/index.html",
-    available: false
+    available: true
   },
   {
     id: "freight-planner",
     name: TEXT.freightPlannerName,
     area: "Logistics",
     summary: TEXT.freightPlannerSummary,
-    status: "Soon",
+    status: "Beta",
     path: "tools/freight-planner/index.html",
-    available: false
+    available: true
   },
   {
     id: "eoq",
