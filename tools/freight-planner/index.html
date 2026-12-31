@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Planner | Container fit and transport mode comparison</title>
+<meta name="description" content="Free freight planning calculator: how many containers you need, air vs LCL vs FCL cost and transit time, CO2, and what each Incoterm means. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141312'/%3E%3Cpath d='M5 11h16v11H5zM21 14h5l2 3v5h-7z' stroke='%23F3EEE4' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tool-freight-planner">
+<a class="skip" href="#main">Skip to the calculator</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <p class="eyebrow">Supply chain tools</p>
+      <h1>Freight Planner</h1>
+      <p class="lede">How many containers, which mode, and what it costs. Enter your cartons and rates to compare air, shared sea freight (LCL) and full containers (FCL).</p>
+    </div>
+    <nav class="top-links" aria-label="Related">
+      <a href="../../index.html">All tools</a>
+      <a href="https://noob397-038.github.io/Hasibul_Alam_Siam/">Portfolio</a>
+      <a href="https://github.com/Noob397-038/Freight-Planner">Source</a>
+      <a href="https://noob397-038.github.io/Inventory-Planner/">Inventory Planner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true">Compare modes</button>
+    <button role="tab" id="tab-inco" aria-controls="panel-inco" aria-selected="false" tabindex="-1">Incoterms</button>
+    <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">Method</button>
+  </div>
+
+  <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="panel">
+    <div class="split">
+      <form id="form" class="card form" autocomplete="off" novalidate>
+        <div class="card-h">
+          <h2>Your cargo</h2>
+          <div class="btn-row"><button type="button" class="ghost" id="btnReset">Reset</button></div>
+        </div>
+        <div id="lines" class="lines"></div>
+        <div class="btn-row"><button type="button" class="ghost" id="btnAddLine">Add a product</button></div>
+
+        <fieldset>
+          <legend>Shipment</legend>
+          <div class="pair">
+            <label>Value of goods <span class="unit">optional</span>
+              <input id="value" type="number" inputmode="decimal" min="0" step="any" value="60000">
+            </label>
+            <label>Currency
+              <select id="currency"><option value="$">$ (dollar)</option><option value="৳">৳ (taka)</option><option value="€">€ (euro)</option><option value="£">£ (pound)</option><option value="">no symbol</option></select>
+            </label>
+          </div>
+          <label>Distance <span class="unit">km, straight line origin to destination</span>
+            <input id="distance" type="number" inputmode="decimal" min="0" step="any" value="8000">
+          </label>
+        </fieldset>
+
+        <details class="rates" id="ratesBox">
+          <summary>Rates and assumptions (edit to match your quotes)</summary>
+          <fieldset>
+            <legend>Air</legend>
+            <div class="pair">
+              <label>Rate <span class="unit">per chargeable kg</span><input id="airRate" type="number" inputmode="decimal" min="0" step="any" value="4.5"></label>
+              <label>Transit <span class="unit">days</span><input id="airTransit" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+            </div>
+            <label>Volumetric factor <span class="unit">kg per CBM (167 is the IATA standard)</span><input id="airVolFactor" type="number" inputmode="decimal" min="1" step="any" value="167"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Sea LCL (shared container)</legend>
+            <div class="pair">
+              <label>Rate <span class="unit">per CBM or tonne</span><input id="lclRate" type="number" inputmode="decimal" min="0" step="any" value="65"></label>
+              <label>Transit <span class="unit">days</span><input id="lclTransit" type="number" inputmode="decimal" min="0" step="any" value="35"></label>
+            </div>
+            <label>Minimum charge <span class="unit">CBM</span><input id="lclMin" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Sea FCL (price per container)</legend>
+            <div class="pair">
+              <label>20 ft<input id="c20" type="number" inputmode="decimal" min="0" step="any" value="1500"></label>
+              <label>40 ft<input id="c40" type="number" inputmode="decimal" min="0" step="any" value="2600"></label>
+            </div>
+            <div class="pair">
+              <label>40 ft high cube<input id="c40hc" type="number" inputmode="decimal" min="0" step="any" value="2750"></label>
+              <label>Transit <span class="unit">days</span><input id="fclTransit" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+            </div>
+            <label>Packing efficiency <span class="unit">% of container volume cartons can use</span><input id="packEff" type="number" inputmode="decimal" min="1" max="100" step="any" value="85"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Cost of money and CO2</legend>
+            <label>Cost of capital <span class="unit">% a year, on goods in transit</span><input id="financeRate" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+            <div class="pair">
+              <label>Air <span class="unit">kg CO2e / tonne-km</span><input id="co2Air" type="number" inputmode="decimal" min="0" step="any" value="0.6"></label>
+              <label>Sea <span class="unit">kg CO2e / tonne-km</span><input id="co2Sea" type="number" inputmode="decimal" min="0" step="any" value="0.016"></label>
+            </div>
+            <label>Sea route factor <span class="unit">sea distance as a multiple of the straight line</span><input id="seaFactor" type="number" inputmode="decimal" min="1" step="any" value="1.3"></label>
+          </fieldset>
+        </details>
+        <p class="hint">The default rates are examples, not market prices. Put in your own quotes.</p>
+      </form>
+
+      <div class="results" aria-live="polite">
+        <div id="errors" class="errors" role="alert" hidden></div>
+        <div id="out">
+          <div class="card answer">
+            <p class="eyebrow">Result</p>
+            <p id="answerText" class="answer-text"></p>
+            <div id="warnBox" class="warn" hidden></div>
+          </div>
+          <div class="tiles" id="tiles"></div>
+
+          <div class="card">
+            <h2>Compare the modes</h2>
+            <div class="tbl-wrap"><table class="tbl" id="modeTable"></table></div>
+            <div id="bars" class="hbars"></div>
+            <p class="legend"><span class="k" style="--c:#B4451F"></span>Freight <span class="k" style="--c:#8C6A24"></span>Cost of money in transit</p>
+            <p id="breakeven" class="caption"></p>
+          </div>
+
+          <div class="card">
+            <h2>Container fit</h2>
+            <div class="tbl-wrap"><table class="tbl" id="fitTable"></table></div>
+            <div id="meters" class="meters"></div>
+            <p class="caption">Volume use is the cargo volume against the full container volume. The packing efficiency in the rates box says how much of it cartons can really use. Spare cartons is how many more of your average carton would still fit.</p>
+          </div>
+
+          <div class="btn-row end">
+            <button type="button" id="btnCopy">Copy link to this plan</button>
+            <button type="button" id="btnCsv">Download CSV</button>
+            <button type="button" id="btnPrint">Print</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-inco" role="tabpanel" aria-labelledby="tab-inco" class="panel" hidden>
+    <div class="card">
+      <h2>Who pays for what</h2>
+      <p class="hint" style="margin-top:0">Incoterms 2020 for the six terms most used in export orders. Pick the one in your sales contract.</p>
+      <div class="tbl-wrap"><table class="tbl inco" id="incoTable"></table></div>
+      <p class="legend"><span class="chip S">Seller</span> <span class="chip B">Buyer</span> <span class="chip N">-</span> no obligation, agree it separately</p>
+    </div>
+    <div id="incoCards" class="inco-cards"></div>
+    <p class="hint">A summary for planning, not legal advice. The ICC Incoterms 2020 rules are the reference, and the named place matters as much as the term.</p>
+  </section>
+
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="panel" hidden>
+    <div class="card prose">
+      <h2>How the numbers are worked out</h2>
+      <dl>
+        <dt>Cargo totals</dt>
+        <dd>For every product line: cartons x length x width x height gives CBM, and cartons x carton weight gives kg. Lines are added together.</dd>
+        <dt>Air freight</dt>
+        <dd>Charged on the greater of actual weight and volumetric weight (CBM x 167 kg). Cost is chargeable kg x the rate per kg.</dd>
+        <dt>Sea LCL</dt>
+        <dd>Charged per freight ton: the greater of CBM and tonnes, with a minimum. Cost is that figure x the rate.</dd>
+        <dt>Sea FCL</dt>
+        <dd>Containers needed is the larger of cargo volume divided by usable volume (container volume x packing efficiency) and cargo weight divided by payload, rounded up. The planner also tries every mix of 20 ft, 40 ft and 40 ft high cube containers, and shows the cheapest mix that holds the cargo by both volume and weight.</dd>
+        <dt>Cost of money in transit</dt>
+        <dd>Value of goods x cost of capital x days in transit / 365. It is added to freight to give the total, so a slow mode is not shown as cheap when it ties up cash for weeks.</dd>
+        <dt>CO2</dt>
+        <dd>Tonnes x distance x emission factor. Air uses chargeable weight, sea uses actual weight and the straight line distance times the sea route factor. The factors are typical published figures for long-haul freight and are indicative only. Edit them to match your carrier's data.</dd>
+        <dt>LCL against a 20 ft container</dt>
+        <dd>LCL stays cheaper up to the volume where the LCL charge equals the 20 ft container price (container price / LCL rate), as long as the cargo is not very heavy.</dd>
+      </dl>
+      <h3>What it does not do</h3>
+      <ul>
+        <li>Packing is estimated from volume and weight, not by placing cartons in 3D. Treat a result very close to a container limit as a risk and check with your forwarder.</li>
+        <li>Rates are yours to enter. Surcharges, terminal handling, customs, duty, insurance and inland haulage are not included unless you add them to the rate.</li>
+        <li>Cartons are checked against the container's inside length, width and height, turned any way.</li>
+      </ul>
+      <p class="hint">Everything runs in your browser. Nothing you type is sent anywhere. The link button stores your numbers in the page address so you can share a plan.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Built by <a href="https://noob397-038.github.io/Hasibul_Alam_Siam/">Syed Hasibul Alam Siam</a>. Open source, MIT licence.</p>
+    <p><a href="https://github.com/Noob397-038/Freight-Planner">View the code</a></p>
+  </div>
+  <p class="wrap">Designed by Siam, built with AI assistance. Examples use sample data.</p>
+</footer>
+<script type="module" src="tool.js"></script>
+</body>
+</html>
