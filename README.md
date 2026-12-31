@@ -16,9 +16,8 @@ Designed by Siam and built with AI assistance. Calculations are pure functions w
 ## Branches
 | Branch | Use |
 |---|---|
-| `main` | Approved code only. Changes arrive by pull request after review. |
-| `dev` | Day-to-day build work. |
-| `fix/...` | Corrections made during testing. |
+| `main` | The working branch. Small commits, tests pass before every push. The GitHub Pages preview deploys from here. |
+| `dev` | Retired (31 Dec 2026). Kept only until Siam deletes it. |
 
 ## Run the tests
 Run `npm test` (needs Node). Open `index.html` through a local server, not by double-clicking, because it uses ES modules.
