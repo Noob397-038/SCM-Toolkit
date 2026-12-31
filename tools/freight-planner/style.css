@@ -187,3 +187,6 @@ details.rates summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:4p
   .trio{gap:6px}
   .inco td:first-child,.inco th:first-child{min-width:150px}
 }
+
+/* Shell fix: shared base.css makes body a flex column, which widens main on phones. */
+body.tool-freight-planner{display:block;min-height:0}

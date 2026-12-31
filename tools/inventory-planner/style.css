@@ -144,3 +144,6 @@ code{font:500 14px ui-monospace,Consolas,Menlo,monospace;background:var(--paper-
   [role=tabpanel][hidden]{display:none}
 }
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}}
+
+/* Shell fix: shared base.css makes body a flex column, which widens main on phones. */
+body.tool-inventory-planner{display:block;min-height:0}
