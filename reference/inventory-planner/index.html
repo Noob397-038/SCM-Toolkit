@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Planner | Order quantity, reorder point, safety stock</title>
+<meta name="description" content="Free inventory planning calculator: economic order quantity (EOQ), reorder point, safety stock, fill rate, quantity discounts and ABC analysis. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141312'/%3E%3Cpath d='M6 24h20M8 24V12m6 12V8m6 16V16m6 8V10' stroke='%23F3EEE4' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <p class="eyebrow">Supply chain tools</p>
+      <h1>Inventory Planner</h1>
+      <p class="lede">How much to order, and when. Enter your numbers and get the order quantity, reorder point and safety stock, with the yearly cost of each choice.</p>
+    </div>
+    <nav class="top-links" aria-label="Related">
+      <a href="https://noob397-038.github.io/Hasibul_Alam_Siam/">Portfolio</a>
+      <a href="https://github.com/Noob397-038/Inventory-Planner">Source</a>
+      <a href="https://noob397-038.github.io/Freight-Planner/">Freight Planner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="tab-item" aria-controls="panel-item" aria-selected="true">Item planner</button>
+    <button role="tab" id="tab-breaks" aria-controls="panel-breaks" aria-selected="false" tabindex="-1">Price breaks</button>
+    <button role="tab" id="tab-abc" aria-controls="panel-abc" aria-selected="false" tabindex="-1">ABC analysis</button>
+    <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">Method</button>
+  </div>
+
+  <!-- ITEM PLANNER -->
+  <section id="panel-item" role="tabpanel" aria-labelledby="tab-item" class="panel">
+    <div class="split">
+      <form id="itemForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-h">
+          <h2>Your item</h2>
+          <div class="btn-row">
+            <button type="button" class="ghost" id="btnReset">Reset</button>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Demand and cost</legend>
+          <label>Annual demand <span class="unit">units / year</span>
+            <input id="annualDemand" type="number" inputmode="decimal" min="0" step="any" value="12000">
+          </label>
+          <label>Cost per order <span class="unit">fixed cost to place one order</span>
+            <input id="orderCost" type="number" inputmode="decimal" min="0" step="any" value="60">
+          </label>
+          <label>Unit cost <span class="unit">price per unit</span>
+            <input id="unitCost" type="number" inputmode="decimal" min="0" step="any" value="25">
+          </label>
+          <div class="pair">
+            <label>Holding cost is
+              <select id="holdingMode"><option value="rate">a % of unit cost</option><option value="amount">a fixed amount per unit</option></select>
+            </label>
+            <label id="rateWrap">Holding rate <span class="unit">% / year</span>
+              <input id="holdingRate" type="number" inputmode="decimal" min="0" step="any" value="20">
+            </label>
+            <label id="amountWrap" hidden>Holding cost <span class="unit">per unit / year</span>
+              <input id="holdingAmount" type="number" inputmode="decimal" min="0" step="any" value="5">
+            </label>
+          </div>
+          <label>Currency
+            <select id="currency">
+              <option value="$">$ (dollar)</option><option value="৳">৳ (taka)</option><option value="€">€ (euro)</option><option value="£">£ (pound)</option><option value="">no symbol</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lead time and variation</legend>
+          <div class="pair">
+            <label>Lead time <span class="unit">days</span>
+              <input id="leadTimeDays" type="number" inputmode="decimal" min="0" step="any" value="14">
+            </label>
+            <label>Lead time variation <span class="unit">std dev, days</span>
+              <input id="leadTimeStdDays" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </label>
+          </div>
+          <label>Daily demand variation <span class="unit">std dev, units / day</span>
+            <input id="demandStdDaily" type="number" inputmode="decimal" min="0" step="any" value="6">
+          </label>
+          <label>Service level <span class="unit">chance of no stockout in a cycle, %</span>
+            <input id="serviceLevel" type="number" inputmode="decimal" min="50" max="99.99" step="any" value="95">
+          </label>
+          <label>Days per year <span class="unit">365, or your working days</span>
+            <input id="workingDays" type="number" inputmode="decimal" min="1" step="any" value="365">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Compare with what you do now (optional)</legend>
+          <label>Current order quantity <span class="unit">units</span>
+            <input id="currentQty" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1000">
+          </label>
+        </fieldset>
+        <p class="hint">Not sure about the variation? Use the standard deviation of your daily sales over the last few months. Set both variations to zero if demand and lead time are steady.</p>
+      </form>
+
+      <div class="results" aria-live="polite">
+        <div id="errors" class="errors" role="alert" hidden></div>
+        <div id="out">
+          <div class="card answer">
+            <p class="eyebrow">Plan</p>
+            <p id="answerText" class="answer-text"></p>
+            <div id="warnBox" class="warn" hidden></div>
+          </div>
+
+          <div class="tiles" id="tiles"></div>
+
+          <div class="card">
+            <div class="card-h"><h2>Yearly cost</h2><span id="curNote" class="pill" hidden></span></div>
+            <table class="tbl" id="costTable"></table>
+          </div>
+
+          <div class="card">
+            <h2>Cost against order quantity</h2>
+            <div id="chartCost" class="chart-box"></div>
+            <p class="legend"><span class="k" style="--c:#B4451F"></span>Total <span class="k" style="--c:#2F5560"></span>Ordering <span class="k" style="--c:#8C6A24"></span>Holding</p>
+            <p class="caption">Ordering more at a time means fewer orders but more stock to hold. The best quantity is where the total curve is lowest. It is a flat valley, so a slightly different quantity (for pack sizes, say) costs very little.</p>
+          </div>
+
+          <div class="card">
+            <h2>Stock over time</h2>
+            <div id="chartSaw" class="chart-box"></div>
+            <p class="caption">Stock falls with sales. When it reaches the reorder point (red line) you place an order, which arrives after the lead time. The shaded band is the safety stock that covers surprises.</p>
+          </div>
+
+          <div class="card">
+            <h2>What a different service level does</h2>
+            <table class="tbl" id="sensTable"></table>
+            <p class="caption">Each step up costs more safety stock than the one before. This is usually the biggest lever in the plan.</p>
+          </div>
+
+          <div class="btn-row end">
+            <button type="button" id="btnCopy">Copy link to this plan</button>
+            <button type="button" id="btnCsv">Download CSV</button>
+            <button type="button" id="btnPrint">Print</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE BREAKS -->
+  <section id="panel-breaks" role="tabpanel" aria-labelledby="tab-breaks" class="panel" hidden>
+    <div class="split">
+      <div class="card form">
+        <div class="card-h"><h2>Supplier price breaks</h2></div>
+        <p class="hint">Enter the supplier's price list: the minimum order quantity for each price. Demand, cost per order and holding setting come from the Item planner tab.</p>
+        <div id="tierRows" class="tier-rows"></div>
+        <div class="btn-row"><button type="button" id="btnAddTier" class="ghost">Add a price break</button></div>
+        <p id="breakBase" class="hint"></p>
+      </div>
+      <div class="results">
+        <div id="breakErrors" class="errors" role="alert" hidden></div>
+        <div id="breakOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABC -->
+  <section id="panel-abc" role="tabpanel" aria-labelledby="tab-abc" class="panel" hidden>
+    <div class="split">
+      <div class="card form">
+        <div class="card-h"><h2>Your items</h2>
+          <div class="btn-row"><button type="button" class="ghost" id="btnAbcSample">Load sample</button></div>
+        </div>
+        <p class="hint">One item per line: <b>name, annual demand, unit cost</b>. Paste from Excel or load a CSV file. A header row is fine.</p>
+        <label>Items <span class="unit">paste here</span>
+          <textarea id="abcText" rows="14" spellcheck="false" placeholder="Bolt M8, 52000, 0.12&#10;Hydraulic pump, 120, 640"></textarea>
+        </label>
+        <div class="pair">
+          <label>Class A up to <span class="unit">% of value</span><input id="aCut" type="number" min="1" max="99" step="any" value="80"></label>
+          <label>Class B up to <span class="unit">% of value</span><input id="bCut" type="number" min="1" max="100" step="any" value="95"></label>
+        </div>
+        <label class="file">Or load a CSV file
+          <input id="abcFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+        </label>
+      </div>
+      <div class="results">
+        <div id="abcErrors" class="errors" role="alert" hidden></div>
+        <div id="abcOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="panel" hidden>
+    <div class="card prose">
+      <h2>How the numbers are worked out</h2>
+      <p>The planner uses the classic continuous-review <b>(Q, R)</b> policy: when stock reaches the reorder point R, order a fixed quantity Q.</p>
+      <dl>
+        <dt>Order quantity (EOQ)</dt>
+        <dd><code>Q = √(2 × D × S ÷ H)</code>, where D is annual demand, S the cost per order and H the holding cost per unit per year.</dd>
+        <dt>Safety stock</dt>
+        <dd><code>SS = z × √(L × σd² + d² × σL²)</code>. Here z is the normal score for the service level, L the lead time in days, σd the daily demand deviation, d the average daily demand and σL the lead time deviation in days.</dd>
+        <dt>Reorder point</dt>
+        <dd><code>R = d × L + SS</code>. Compare it with stock on hand plus stock already on order.</dd>
+        <dt>Yearly cost</dt>
+        <dd>Ordering <code>D ÷ Q × S</code>, holding <code>(Q ÷ 2 + SS) × H</code>, plus the purchase cost <code>D × unit cost</code>.</dd>
+        <dt>Fill rate</dt>
+        <dd>Expected shortage per cycle is <code>σ × G(z)</code>, where G is the normal loss function. Fill rate is <code>1 − shortage ÷ Q</code>. The service level is the chance of <i>no stockout in a cycle</i>; the fill rate is the share of units delivered from stock. They are different, and fill rate is usually higher.</dd>
+        <dt>Price breaks</dt>
+        <dd>For each price the best quantity is the EOQ at that price, moved up to the minimum quantity if it falls short, or down to the top of the range. The cheapest total (ordering, holding and purchase) wins. Discounts apply to all units.</dd>
+        <dt>ABC analysis</dt>
+        <dd>Items are ranked by yearly value (demand × cost). Items are class A until the running share reaches the A limit, then B until the B limit, then C. Defaults are 80 % and 95 %.</dd>
+      </dl>
+      <h3>Assumptions to keep in mind</h3>
+      <ul>
+        <li>Demand is steady on average and roughly normal day to day.</li>
+        <li>Prices and costs do not change during the year.</li>
+        <li>Holding cost is charged on safety stock as well as cycle stock.</li>
+        <li>Stockout cost is not in the cost totals. Use the service level to express how much a stockout matters.</li>
+        <li>Round the result to your pack or pallet size. The cost curve is flat near the best quantity, so rounding costs little.</li>
+      </ul>
+      <p class="hint">Everything runs in your browser. Nothing you type is sent anywhere. The link button stores your numbers in the page address so you can share a plan.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Built by <a href="https://noob397-038.github.io/Hasibul_Alam_Siam/">Syed Hasibul Alam Siam</a>. Open source, MIT licence.</p>
+    <p><a href="https://github.com/Noob397-038/Inventory-Planner">View the code</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
