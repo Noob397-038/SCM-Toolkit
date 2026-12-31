@@ -1,5 +1,7 @@
 // Inventory Planner: page logic. Calculations live in calc.js, charts in charts.js.
 import { planItem, validateItem, costCurve, sawtooth, priceBreaks, parseItems, abcAnalysis } from "./calc.js";
+import { buildInventorySteps } from "./steps.js";
+import { renderSteps } from "../../js/core/steps.js";
 import { costChart, sawChart, paretoChart } from "./charts.js";
 
 const $ = id => document.getElementById(id);
@@ -120,6 +122,7 @@ function renderItem() {
       return `<tr class="${s === p.serviceLevel ? "best" : ""}"><td>${num(s, s % 1 ? 1 : 0)} %</td><td>${num(q.safetyStock)}</td><td>${num(q.rop)}</td><td>${num(q.fillRate * 100, 2)} %</td><td>${money(q.costs.holding)}</td></tr>`;
     }).join("") + "</tbody>";
 
+  renderSteps($("working"), buildInventorySteps(p, r), { open: !!$("working").querySelector("details[open]") });
   renderBreaks();
   saveState();
 }

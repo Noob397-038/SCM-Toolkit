@@ -1,5 +1,7 @@
 // Freight Planner: page logic. Calculations live in calc.js.
 import { CONTAINERS, CONTAINER_IDS, DEFAULT_RATES, DEFAULT_LINE, validate, oversize, compare, INCOTERMS, INCOTERM_LEGS } from "./calc.js";
+import { buildFreightSteps } from "./steps.js";
+import { renderSteps } from "../../js/core/steps.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -122,6 +124,7 @@ function render() {
       <div class="bar"><span class="track"><span class="fill w ${wp > 100 ? "over" : ""}" style="width:${Math.min(100, wp)}%"></span></span><small>${num(wp, 0)}% kg</small></div></div></div>`;
   $("meters").innerHTML = c.single.map(s => meter(`${s.n} x ${s.name}`, s.volumePct, s.weightPct)).join("") + meter("Cheapest mix: " + mixLabel, t.cbm / mixRawVol * 100, t.kg / mixKgCap * 100);
 
+  renderSteps($("working"), buildFreightSteps(lines, r, value), { open: !!$("working").querySelector("details[open]") });
   saveState();
 }
 
