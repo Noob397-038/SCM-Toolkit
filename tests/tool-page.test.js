@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { parseNumber, hasAnyInput, normaliseRaw, makeKeymap, rawToHash, hashToRaw, splitList, csvRowsFor } from "../js/core/tool-page.js";
+import { parseNumber, hasAnyInput, normaliseRaw, makeKeymap, rawToHash, hashToRaw, splitList, csvRowsFor, rawToState } from "../js/core/tool-page.js";
 
 test("parseNumber handles blanks, text, commas and numbers", () => {
   assert.strictEqual(parseNumber(""), null);
@@ -54,4 +54,10 @@ test("csvRowsFor lays out title, inputs, results and working", () => {
   assert.deepStrictEqual(rows[3], ["a", 1]);
   assert.ok(rows.some((r) => r[0] === "L" && r[1] === "F" && r[2] === 3 && r[3] === "u"));
   assert.ok(rows.some((r) => r[0] === "Results"));
+});
+
+test("rawToState gives an object (what writeHash needs), not an encoded string", () => {
+  const keymap = makeKeymap(["a", "b"]);
+  assert.deepStrictEqual(rawToState({ a: "1", b: " " }, keymap), { f0: "1" });
+  assert.strictEqual(typeof rawToState({ a: "1" }, keymap), "object");
 });

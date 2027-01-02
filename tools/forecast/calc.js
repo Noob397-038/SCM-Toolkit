@@ -127,10 +127,10 @@ export function errorMeasures(actual, forecasts, from = 0) {
 export function compareMethods(y, params) {
   const { periods, alpha, beta, horizon } = params;
   const defs = [
-    { id: "naive", name: "Naive (last period)", run: naive(y) },
-    { id: "ma", name: `Moving average (${periods} periods)`, run: movingAverage(y, periods) },
-    { id: "ses", name: `Exponential smoothing (alpha ${alpha})`, run: exponentialSmoothing(y, alpha) },
-    { id: "holt", name: `Holt trend (alpha ${alpha}, beta ${beta})`, run: holt(y, alpha, beta) }
+    { id: "naive", name: "Naive (last period)", short: "Naive", run: naive(y) },
+    { id: "ma", name: `Moving average (${periods} periods)`, short: "Moving average", run: movingAverage(y, periods) },
+    { id: "ses", name: `Exponential smoothing (alpha ${alpha})`, short: "Exponential smoothing", run: exponentialSmoothing(y, alpha) },
+    { id: "holt", name: `Holt trend (alpha ${alpha}, beta ${beta})`, short: "Holt trend", run: holt(y, alpha, beta) }
   ];
   const commonStart = Math.max(...defs.map((d) => d.run.start));
   const methods = defs.map((d) => {
@@ -141,6 +141,7 @@ export function compareMethods(y, params) {
     return {
       id: d.id,
       name: d.name,
+      short: d.short,
       forecasts: d.run.forecasts,
       future,
       measures: errorMeasures(y, d.run.forecasts, commonStart)

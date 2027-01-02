@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { compute, toParams, buildChartModel, SAMPLE, NAMES } from "../tools/forecast/tool.js";
+import { compute, toParams, buildChartModel, niceScale, SAMPLE, NAMES } from "../tools/forecast/tool.js";
 import { compareMethods } from "../tools/forecast/calc.js";
 
 const blank = Object.fromEntries(NAMES.map((n) => [n, ""]));
@@ -44,5 +44,23 @@ test("chart model joins the forecast to the last actual point", () => {
   assert.deepStrictEqual(m.future[0], { x: 6, y: 20 });
   assert.strictEqual(m.future.length, 3);
   assert.strictEqual(m.xMax, 8);
-  assert.strictEqual(m.yMin, 0);
+  assert.ok(m.yMin <= 10 && m.yMax >= 24);
+  assert.strictEqual(m.yStep, 5);
+});
+
+test("sample data shows the trend method winning, with a forecast above the last actual", () => {
+  const out = compute(SAMPLE);
+  assert.ok(out.highlight.label.includes("Holt"));
+  assert.ok(Number(out.highlight.value) > 180);
+});
+
+test("niceScale rounds limits outward to round steps", () => {
+  assert.deepStrictEqual(niceScale(120, 194, 4), { min: 120, max: 200, step: 20 });
+  assert.deepStrictEqual(niceScale(0, 1, 4), { min: 0, max: 1, step: 0.5 });
+  const flat = niceScale(50, 50, 4);
+  assert.ok(flat.min <= 50 && flat.max >= 50 && flat.step > 0);
+});
+
+test("the headline names the method once, without nested brackets", () => {
+  assert.strictEqual(compute(SAMPLE).highlight.label, "Forecast for the next period (Holt trend)");
 });

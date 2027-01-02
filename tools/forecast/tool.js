@@ -5,7 +5,7 @@ import { formatNumber } from "../../js/core/steps.js";
 import { initToolPage, parseNumber, csvRowsFor } from "../../js/core/tool-page.js";
 
 export const NAMES = ["series", "periods", "horizon", "alpha", "beta"];
-export const SAMPLE = { series: "120\n132\n125\n140\n138\n151\n149\n160\n158\n171\n169\n180", periods: "3", horizon: "3", alpha: "0.3", beta: "0.1" };
+export const SAMPLE = { series: "120\n132\n125\n140\n138\n151\n149\n160\n158\n171\n169\n180", periods: "3", horizon: "3", alpha: "0.5", beta: "0.3" };
 export const DEFAULTS = { periods: 3, horizon: 3, alpha: 0.3, beta: 0.1 };
 
 const withDefault = (raw, fallback) => {
@@ -22,6 +22,18 @@ export function toParams(raw) {
   };
 }
 
+/** Round axis limits and step that cover [min, max] in about `count` steps. */
+export function niceScale(min, max, count = 4) {
+  const lo = Math.min(min, max);
+  const hi = Math.max(min, max);
+  const span = hi - lo || Math.abs(hi) || 1;
+  const raw = span / count;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  return { min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, step };
+}
+
 /** Points for the chart: actual line, best method's past forecasts, and the future forecast joined to the last actual. */
 export function buildChartModel(y, best, horizon) {
   const actual = y.map((v, i) => ({ x: i + 1, y: v }));
@@ -29,7 +41,8 @@ export function buildChartModel(y, best, horizon) {
   const future = [{ x: y.length, y: y[y.length - 1] }, ...best.future.slice(0, horizon).map((v, i) => ({ x: y.length + i + 1, y: v }))];
   const all = [...actual, ...past, ...future];
   const ys = all.map((p) => p.y);
-  return { actual, past, future, xMax: y.length + horizon, yMin: Math.min(0, ...ys), yMax: Math.max(...ys) };
+  const scale = niceScale(Math.min(...ys), Math.max(...ys), 4);
+  return { actual, past, future, xMax: y.length + horizon, yMin: scale.min, yMax: scale.max, yStep: scale.step };
 }
 
 export function compute(raw) {
@@ -73,7 +86,7 @@ export function compute(raw) {
   return {
     ok: true,
     highlight: {
-      label: `Forecast for the next period (${best.name})`,
+      label: `Forecast for the next period (${best.short})`,
       value: f(best.future[0]),
       sub: `Lowest MAD on the last ${cmp.evaluated} periods: ${f(best.measures.mad)}`
     },
@@ -137,8 +150,7 @@ function drawExtras(container, y, cmp, horizon) {
   const span = model.yMax - model.yMin || 1;
   const sy = (v) => H - pad.b - ((v - model.yMin) / span) * (H - pad.t - pad.b);
   const chart = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Chart of past demand and the ${cmp.best.name} forecast for the next ${horizon} periods` });
-  for (let i = 0; i <= 4; i += 1) {
-    const v = model.yMin + (span * i) / 4;
+  for (let v = model.yMin; v <= model.yMax + model.yStep / 2; v += model.yStep) {
     chart.appendChild(svg("line", { x1: pad.l, x2: W - pad.r, y1: sy(v), y2: sy(v), stroke: "rgba(20,19,18,.15)" }));
     chart.appendChild(svg("text", { x: pad.l - 6, y: sy(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#4F4A43" }, formatNumber(v, 0)));
   }

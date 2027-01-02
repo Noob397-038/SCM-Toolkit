@@ -58,14 +58,19 @@ export function makeKeymap(names) {
   return map;
 }
 
-export function rawToHash(raw, keymap) {
+/** Short-key state object for the URL: blank fields are left out. */
+export function rawToState(raw, keymap) {
   const state = {};
   for (const [name, short] of Object.entries(keymap)) {
     if (raw && typeof raw[name] === "string" && raw[name].trim() !== "") {
       state[short] = raw[name];
     }
   }
-  return encodeState(state);
+  return state;
+}
+
+export function rawToHash(raw, keymap) {
+  return encodeState(rawToState(raw, keymap));
 }
 
 export function hashToRaw(hashString, keymap) {
@@ -229,7 +234,7 @@ export function initToolPage(cfg) {
     }
     render(out);
     if (persist) {
-      writeHash(rawToHash(raw, keymap));
+      writeHash(rawToState(raw, keymap));
       storage.save(storageKey, raw);
     }
   }
