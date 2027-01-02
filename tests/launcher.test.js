@@ -10,10 +10,12 @@ test("empty query returns all tools grouped by area", () => {
   assert.strictEqual(model.emptyMessage, "");
   assert.deepStrictEqual(
     model.groups.map((g) => g.area),
-    ["Inventory", "Logistics"]
+    ["Inventory", "Logistics", "Procurement", "Planning"]
   );
   assert.strictEqual(model.groups[0].cards[0].id, "inventory-planner");
   assert.strictEqual(model.groups[1].cards[0].id, "freight-planner");
+  assert.deepStrictEqual(model.groups[2].cards.map((c) => c.id), ["landed-cost", "supplier-scorecard"]);
+  assert.strictEqual(model.groups[3].cards[0].id, "forecast");
 });
 
 test("filtered query returns only matching tools and areas", () => {

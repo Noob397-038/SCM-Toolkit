@@ -17,6 +17,12 @@ const TEXT = {
   freightPlannerName: "Freight Planner",
   freightPlannerSummary: "Compare air, LCL and FCL cost, container fit, Incoterms and CO2.",
   eoqName: "EOQ Calculator",
+  landedCostName: "Landed Cost Calculator",
+  landedCostSummary: "Add freight, insurance, duty, tax and handling to find the true cost per unit of an import.",
+  forecastName: "Demand Forecasting",
+  forecastSummary: "Compare naive, moving average and exponential smoothing on your history, with error measures.",
+  scorecardName: "Supplier Scorecard",
+  scorecardSummary: "Rank suppliers by a weighted score across your own criteria.",
   eoqSummary: "Find the order size that minimises ordering plus holding cost, with the working shown.",
   notArray: "Tools registry must be an array.",
   entryNotObject: (index) => `Tool at index ${index} must be an object.`,
@@ -55,6 +61,33 @@ export const TOOLS = [
     summary: TEXT.eoqSummary,
     status: "New",
     path: "tools/eoq/index.html",
+    available: true
+  },
+  {
+    id: "landed-cost",
+    name: TEXT.landedCostName,
+    area: "Procurement",
+    summary: TEXT.landedCostSummary,
+    status: "New",
+    path: "tools/landed-cost/index.html",
+    available: true
+  },
+  {
+    id: "supplier-scorecard",
+    name: TEXT.scorecardName,
+    area: "Procurement",
+    summary: TEXT.scorecardSummary,
+    status: "New",
+    path: "tools/supplier-scorecard/index.html",
+    available: true
+  },
+  {
+    id: "forecast",
+    name: TEXT.forecastName,
+    area: "Planning",
+    summary: TEXT.forecastSummary,
+    status: "New",
+    path: "tools/forecast/index.html",
     available: true
   }
 ];

@@ -38,7 +38,7 @@ test("AREAS and STATUSES match expected order and values", () => {
 test("real TOOLS registry passes validateTools", () => {
   const problems = validateTools(TOOLS);
   assert.deepStrictEqual(problems, []);
-  assert.strictEqual(TOOLS.length, 3);
+  assert.strictEqual(TOOLS.length, 6);
 });
 
 test("validateTools catches duplicate ids", () => {
@@ -121,7 +121,7 @@ test("filterTools matches name, summary, and area case-insensitively", () => {
   assert.strictEqual(filterTools(TOOLS, "   ").length, TOOLS.length);
 
   const byName = filterTools(TOOLS, "fReIgHt");
-  assert.deepStrictEqual(byName.map((t) => t.id), ["freight-planner"]);
+  assert.deepStrictEqual(byName.map((t) => t.id), ["freight-planner", "landed-cost"]);
 
   const bySummary = filterTools(TOOLS, "EOQ");
   assert.deepStrictEqual(bySummary.map((t) => t.id), ["inventory-planner", "eoq"]);
@@ -163,5 +163,15 @@ test("both planners are available as Beta", () => {
   for (const id of ["inventory-planner", "freight-planner"]) {
     assert.strictEqual(getTool(id).available, true);
     assert.strictEqual(getTool(id).status, "Beta");
+  }
+});
+
+test("the three procurement and planning tools are registered, available and New", () => {
+  for (const [id, area] of [["landed-cost", "Procurement"], ["supplier-scorecard", "Procurement"], ["forecast", "Planning"]]) {
+    const tool = getTool(id);
+    assert.strictEqual(tool.area, area);
+    assert.strictEqual(tool.available, true);
+    assert.strictEqual(tool.status, "New");
+    assert.strictEqual(tool.path, `tools/${id}/index.html`);
   }
 });
