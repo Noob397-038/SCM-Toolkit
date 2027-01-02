@@ -81,6 +81,18 @@ export function hashToRaw(hashString, keymap) {
   return raw;
 }
 
+/** Standard CSV layout: title, inputs, results, then the working. rows are [label, value] pairs. */
+export function csvRowsFor({ title, inputs, results, steps }) {
+  const rows = [[title], [], ["Inputs"], ...inputs.map(([label, value]) => [label, value])];
+  rows.push([], ["Results"], ...results.map(([label, value]) => [label, value]));
+  rows.push([], ["Working", "Formula", "Result", "Unit"]);
+  for (const step of steps || []) {
+    rows.push([step.label, step.formula, step.value, step.unit || ""]);
+  }
+  rows.push([], ["Designed by Siam, built with AI assistance. Examples use sample data."]);
+  return rows;
+}
+
 /** Split text on newlines, commas, semicolons, tabs and spaces into non-empty pieces. */
 export function splitList(text) {
   if (typeof text !== "string") {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { parseNumber, hasAnyInput, normaliseRaw, makeKeymap, rawToHash, hashToRaw, splitList } from "../js/core/tool-page.js";
+import { parseNumber, hasAnyInput, normaliseRaw, makeKeymap, rawToHash, hashToRaw, splitList, csvRowsFor } from "../js/core/tool-page.js";
 
 test("parseNumber handles blanks, text, commas and numbers", () => {
   assert.strictEqual(parseNumber(""), null);
@@ -45,4 +45,13 @@ test("splitList splits on newlines, commas, semicolons, tabs and spaces", () => 
   assert.deepStrictEqual(splitList("1, 2;3\n4\t5  6"), ["1", "2", "3", "4", "5", "6"]);
   assert.deepStrictEqual(splitList(""), []);
   assert.deepStrictEqual(splitList(null), []);
+});
+
+test("csvRowsFor lays out title, inputs, results and working", () => {
+  const rows = csvRowsFor({ title: "T", inputs: [["a", 1]], results: [["b", 2]], steps: [{ label: "L", formula: "F", value: 3, unit: "u" }] });
+  assert.deepStrictEqual(rows[0], ["T"]);
+  assert.deepStrictEqual(rows[2], ["Inputs"]);
+  assert.deepStrictEqual(rows[3], ["a", 1]);
+  assert.ok(rows.some((r) => r[0] === "L" && r[1] === "F" && r[2] === 3 && r[3] === "u"));
+  assert.ok(rows.some((r) => r[0] === "Results"));
 });

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work out the landed cost of an imported purchase: freight, insurance, customs duty, VAT and handling, with the working shown.">
+  <meta name="theme-color" content="#F3EEE4">
+  <title>Landed Cost Calculator - SCM-Toolkit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141312'/%3E%3Cpath d='M6 24h20M8 24V12m6 12V8m6 16V16m6 8V10' stroke='%23F3EEE4' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/tool-page.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="page-header tool-header">
+    <div class="container">
+      <nav class="tool-header__nav" aria-label="Breadcrumb">
+        <a class="tool-header__back" href="../../index.html">&larr; All tools</a>
+      </nav>
+      <h1 class="page-header__title">Landed Cost Calculator</h1>
+      <p class="page-header__subtitle">Add freight, insurance, duty, tax and handling to the price to see what an imported purchase really costs per unit.</p>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container tool-layout">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 class="panel__heading" id="inputs-heading">Inputs</h2>
+        <form class="tool-form" novalidate onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="quantity">Quantity (units)</label>
+            <input class="field__input" id="quantity" data-field="quantity" aria-describedby="quantity-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000">
+            <p class="field__help" id="quantity-help">Number of units in this purchase.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="unitCost">Unit cost (cost)</label>
+            <input class="field__input" id="unitCost" data-field="unitCost" aria-describedby="unitCost-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+            <p class="field__help" id="unitCost-help">Supplier price per unit (for example the FOB price). No currency symbol is assumed.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="freight">Freight, total (cost)</label>
+            <input class="field__input" id="freight" data-field="freight" aria-describedby="freight-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1500">
+            <p class="field__help" id="freight-help">Total freight for the whole purchase. Leave blank if none.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="insurancePct">Insurance rate (percent)</label>
+            <input class="field__input" id="insurancePct" data-field="insurancePct" aria-describedby="insurancePct-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.5">
+            <p class="field__help" id="insurancePct-help">Percent of goods plus freight. Leave blank if none.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="dutyPct">Customs duty rate (percent)</label>
+            <input class="field__input" id="dutyPct" data-field="dutyPct" aria-describedby="dutyPct-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+            <p class="field__help" id="dutyPct-help">Charged on the CIF value (goods + freight + insurance). Use the rate for your product and country.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="otherDutyPct">Other duty rate (percent)</label>
+            <input class="field__input" id="otherDutyPct" data-field="otherDutyPct" aria-describedby="otherDutyPct-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5">
+            <p class="field__help" id="otherDutyPct-help">Any further duty charged on the CIF value, such as a regulatory or supplementary duty.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="vatPct">VAT rate (percent)</label>
+            <input class="field__input" id="vatPct" data-field="vatPct" aria-describedby="vatPct-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15">
+            <p class="field__help" id="vatPct-help">Charged on CIF plus duties.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="vatRecoverable">Is the VAT recoverable?</label>
+            <select class="field__input field__input--select" id="vatRecoverable" data-field="vatRecoverable" aria-describedby="vatRecoverable-help"><option value="no">No, it is a cost</option><option value="yes">Yes, leave it out of the cost</option></select>
+            <p class="field__help" id="vatRecoverable-help">If you can claim the VAT back, it is not part of the true cost.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="clearing">Clearing and port charges, total (cost)</label>
+            <input class="field__input" id="clearing" data-field="clearing" aria-describedby="clearing-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 300">
+            <p class="field__help" id="clearing-help">Agent fees, port and terminal handling. Leave blank if none.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inland">Inland transport, total (cost)</label>
+            <input class="field__input" id="inland" data-field="inland" aria-describedby="inland-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 200">
+            <p class="field__help" id="inland-help">Delivery from the port to your warehouse. Leave blank if none.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="other">Other costs, total (cost)</label>
+            <input class="field__input" id="other" data-field="other" aria-describedby="other-help" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100">
+            <p class="field__help" id="other-help">Anything else tied to this purchase. Leave blank if none.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn--primary" id="sample-btn">Use sample data</button>
+            <button type="button" class="btn" id="clear-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel__top">
+          <h2 class="panel__heading" id="results-heading">Results</h2>
+          <div class="result-actions">
+            <button type="button" class="btn" id="csv-btn">Download CSV</button>
+            <button type="button" class="btn" id="print-btn">Print</button>
+            <button type="button" class="btn" id="copy-link-btn">Copy link</button>
+          </div>
+        </div>
+
+        <div id="results-region" aria-live="polite">
+          <p class="tool-hint" id="results-hint">Enter quantity and unit cost (the other costs are optional), or click Use sample data.</p>
+          <div id="results-errors" class="tool-errors" hidden></div>
+          <div id="results-content" hidden>
+            <div class="tool-highlight">
+              <p class="tool-highlight__label" id="tool-primary-label"></p>
+              <p class="tool-highlight__value" id="tool-primary">-</p>
+              <p class="tool-highlight__exact" id="tool-sub"></p>
+            </div>
+            <div class="data-table-wrap">
+              <table class="results-table">
+                <caption class="visually-hidden">Landed Cost Calculator results</caption>
+                <tbody id="results-tbody"></tbody>
+              </table>
+            </div>
+            <div id="extra-region"></div>
+          </div>
+        </div>
+
+        <div id="steps-container" class="steps-wrap"></div>
+
+        <details class="sub-details assumptions">
+          <summary class="sub-details__summary">Assumptions and notes</summary>
+          <div class="sub-details__body">
+            <ul class="assumptions__list"><li>Duty is charged on the CIF value (goods + freight + insurance). Some countries use a different base, so check yours.</li><li>VAT is charged on CIF plus duties.</li><li>Rates differ by product and country. Enter the rates that apply to you; the sample rates are illustrative.</li><li>Freight and handling are entered as totals for the whole purchase.</li><li>No currency conversion is done. Enter everything in one currency.</li></ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__text">
+        <span>Designed by Siam, built with AI assistance. Examples use sample data.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="tool.js"></script>
+</body>
+</html>
