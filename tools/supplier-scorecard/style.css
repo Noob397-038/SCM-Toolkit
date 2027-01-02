@@ -1,0 +1,45 @@
+/* Styles for the Supplier Scorecard grid */
+
+.grid-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.grid-table {
+  min-width: 34rem;
+}
+
+.grid-table th,
+.grid-table td {
+  padding: 0.35rem 0.4rem;
+  vertical-align: middle;
+}
+
+.grid-table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  font-weight: 700;
+  white-space: normal;
+}
+
+.grid-input {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.grid-input--name {
+  min-width: 8.5rem;
+}
+
+.grid-input--num {
+  text-align: right;
+  min-width: 3.4rem;
+}
+
+.grid-table thead .grid-input {
+  min-width: 5.5rem;
+  text-align: left;
+}

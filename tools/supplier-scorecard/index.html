@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rank suppliers with a weighted scorecard: your own criteria, weights and scores, with the working shown.">
+  <meta name="theme-color" content="#F3EEE4">
+  <title>Supplier Scorecard - SCM-Toolkit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141312'/%3E%3Cpath d='M6 24h20M8 24V12m6 12V8m6 16V16m6 8V10' stroke='%23F3EEE4' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/tool-page.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="page-header tool-header">
+    <div class="container">
+      <nav class="tool-header__nav" aria-label="Breadcrumb">
+        <a class="tool-header__back" href="../../index.html">&larr; All tools</a>
+      </nav>
+      <h1 class="page-header__title">Supplier Scorecard</h1>
+      <p class="page-header__subtitle">Score your suppliers against criteria that matter to you, weight them, and see who ranks first and by how much.</p>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container tool-layout">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 class="panel__heading" id="inputs-heading">Inputs</h2>
+        <form class="tool-form" novalidate onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="scale">Score scale</label>
+            <select class="field__input field__input--select" id="scale" data-field="scale" aria-describedby="scale-help"><option value="5">1 to 5 (top score 5)</option><option value="10">1 to 10 (top score 10)</option></select>
+            <p class="field__help" id="scale-help">Every score is out of this number. Use the same scale for every criterion.</p>
+          </div>
+          <div class="data-table-wrap grid-wrap">
+            <table class="data-table grid-table">
+              <caption class="visually-hidden">Criteria, weights and supplier scores</caption>
+              <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col"><input class="field__input grid-input" id="sn1" data-field="sn1" type="text" autocomplete="off" aria-label="Supplier 1 name" placeholder="Supplier 1"></th><th scope="col"><input class="field__input grid-input" id="sn2" data-field="sn2" type="text" autocomplete="off" aria-label="Supplier 2 name" placeholder="Supplier 2"></th><th scope="col"><input class="field__input grid-input" id="sn3" data-field="sn3" type="text" autocomplete="off" aria-label="Supplier 3 name" placeholder="Supplier 3"></th><th scope="col"><input class="field__input grid-input" id="sn4" data-field="sn4" type="text" autocomplete="off" aria-label="Supplier 4 name" placeholder="Supplier 4"></th><th scope="col"><input class="field__input grid-input" id="sn5" data-field="sn5" type="text" autocomplete="off" aria-label="Supplier 5 name" placeholder="Supplier 5"></th></tr></thead>
+              <tbody>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn1" data-field="cn1" type="text" autocomplete="off" aria-label="Criterion 1 name" placeholder="Criterion 1"></th><td><input class="field__input grid-input grid-input--num" id="cw1" data-field="cw1" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 1" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_1" data-field="sc_1_1" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 1" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_1" data-field="sc_2_1" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 1" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_1" data-field="sc_3_1" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 1" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_1" data-field="sc_4_1" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 1" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_1" data-field="sc_5_1" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 1" placeholder="-"></td></tr>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn2" data-field="cn2" type="text" autocomplete="off" aria-label="Criterion 2 name" placeholder="Criterion 2"></th><td><input class="field__input grid-input grid-input--num" id="cw2" data-field="cw2" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 2" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_2" data-field="sc_1_2" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 2" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_2" data-field="sc_2_2" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 2" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_2" data-field="sc_3_2" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 2" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_2" data-field="sc_4_2" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 2" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_2" data-field="sc_5_2" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 2" placeholder="-"></td></tr>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn3" data-field="cn3" type="text" autocomplete="off" aria-label="Criterion 3 name" placeholder="Criterion 3"></th><td><input class="field__input grid-input grid-input--num" id="cw3" data-field="cw3" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 3" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_3" data-field="sc_1_3" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 3" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_3" data-field="sc_2_3" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 3" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_3" data-field="sc_3_3" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 3" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_3" data-field="sc_4_3" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 3" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_3" data-field="sc_5_3" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 3" placeholder="-"></td></tr>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn4" data-field="cn4" type="text" autocomplete="off" aria-label="Criterion 4 name" placeholder="Criterion 4"></th><td><input class="field__input grid-input grid-input--num" id="cw4" data-field="cw4" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 4" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_4" data-field="sc_1_4" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 4" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_4" data-field="sc_2_4" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 4" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_4" data-field="sc_3_4" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 4" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_4" data-field="sc_4_4" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 4" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_4" data-field="sc_5_4" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 4" placeholder="-"></td></tr>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn5" data-field="cn5" type="text" autocomplete="off" aria-label="Criterion 5 name" placeholder="Criterion 5"></th><td><input class="field__input grid-input grid-input--num" id="cw5" data-field="cw5" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 5" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_5" data-field="sc_1_5" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 5" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_5" data-field="sc_2_5" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 5" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_5" data-field="sc_3_5" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 5" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_5" data-field="sc_4_5" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 5" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_5" data-field="sc_5_5" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 5" placeholder="-"></td></tr>
+            <tr><th scope="row"><input class="field__input grid-input grid-input--name" id="cn6" data-field="cn6" type="text" autocomplete="off" aria-label="Criterion 6 name" placeholder="Criterion 6"></th><td><input class="field__input grid-input grid-input--num" id="cw6" data-field="cw6" type="text" inputmode="decimal" autocomplete="off" aria-label="Weight for criterion 6" placeholder="0"></td><td><input class="field__input grid-input grid-input--num" id="sc_1_6" data-field="sc_1_6" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 1 on criterion 6" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_2_6" data-field="sc_2_6" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 2 on criterion 6" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_3_6" data-field="sc_3_6" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 3 on criterion 6" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_4_6" data-field="sc_4_6" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 4 on criterion 6" placeholder="-"></td><td><input class="field__input grid-input grid-input--num" id="sc_5_6" data-field="sc_5_6" type="text" inputmode="decimal" autocomplete="off" aria-label="Score for supplier 5 on criterion 6" placeholder="-"></td></tr>
+            </tbody>
+            </table>
+          </div>
+          <p class="field__help">Name up to 6 criteria and 2 to 5 suppliers. Blank rows and columns are ignored. Weights can be any positive numbers; they are compared with each other (30 and 15 means the first counts double). Suppliers: type the name above each column.</p>
+          <div class="form-actions">
+            <button type="button" class="btn btn--primary" id="sample-btn">Use sample data</button>
+            <button type="button" class="btn" id="clear-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel__top">
+          <h2 class="panel__heading" id="results-heading">Results</h2>
+          <div class="result-actions">
+            <button type="button" class="btn" id="csv-btn">Download CSV</button>
+            <button type="button" class="btn" id="print-btn">Print</button>
+            <button type="button" class="btn" id="copy-link-btn">Copy link</button>
+          </div>
+        </div>
+
+        <div id="results-region" aria-live="polite">
+          <p class="tool-hint" id="results-hint">Name your criteria and suppliers, give weights and scores, or click Use sample data.</p>
+          <div id="results-errors" class="tool-errors" hidden></div>
+          <div id="results-content" hidden>
+            <div class="tool-highlight">
+              <p class="tool-highlight__label" id="tool-primary-label"></p>
+              <p class="tool-highlight__value" id="tool-primary">-</p>
+              <p class="tool-highlight__exact" id="tool-sub"></p>
+            </div>
+            <div class="data-table-wrap">
+              <table class="results-table">
+                <caption class="visually-hidden">Supplier Scorecard results</caption>
+                <tbody id="results-tbody"></tbody>
+              </table>
+            </div>
+            <div id="extra-region"></div>
+          </div>
+        </div>
+
+        <div id="steps-container" class="steps-wrap"></div>
+
+        <details class="sub-details assumptions">
+          <summary class="sub-details__summary">Assumptions and notes</summary>
+          <div class="sub-details__body">
+            <ul class="assumptions__list"><li>The weighted score is the average of the scores, counting each criterion in proportion to its weight.</li><li>Scores are your own judgement or data you have converted to the same scale. For price, give a higher score to the cheaper supplier.</li><li>A small lead is not a clear win. Check the lead over the runner-up and the best supplier on each criterion before deciding.</li><li>Use the same scale for every score. Leave unused rows and columns blank.</li><li>The sample names, weights and scores are illustrative.</li></ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__text">
+        <span>Designed by Siam, built with AI assistance. Examples use sample data.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="tool.js"></script>
+</body>
+</html>
